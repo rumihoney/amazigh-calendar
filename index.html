@@ -16,11 +16,17 @@
   </head>
   <body>
     <h1>Amazigh Calendar</h1>
+    <!-- allow js modules to import Three.js -->
+    <script type="module" src="main.js"></script>
+
     <!-- container where 3D scene appears -->
     <div id="scene"></div>
 
-    <!-- allow js modules to import Three.js -->
-    <script type="module" src="main.js"></script>
+    <div id="calendar-popup">
+      <button id="close-popup">×</button>
+      <h2 id="popup-title"></h2>
+      <p id="popup-description"></p>
+    </div>
   </body>
   <p>
     3D Model: Fireball Energy Sphere by dabori, licensed under

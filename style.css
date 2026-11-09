@@ -28,4 +28,36 @@ h1 {
   font-weight: bold;
   white-space: nowrap;
   text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.calendar-label:hover {
+  color: #ffd700;
+  transform: scale(1.15);
+}
+
+#calendar-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  padding: 25px;
+  background: white;
+  color: #222;
+  border-radius: 12px;
+  z-index: 10;
+}
+
+#close-popup {
+  float: right;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
 }

@@ -57,6 +57,17 @@ scene.add(directionalLight);
 const wheel = new THREE.Group();
 scene.add(wheel);
 
+// popup elements
+const popup = document.getElementById("calendar-popup");
+const popupTitle = document.getElementById("popup-title");
+const popupDescription = document.getElementById("popup-description");
+const closePopup = document.getElementById("close-popup");
+
+// close popup
+closePopup.addEventListener("click", () => {
+  popup.style.display = "none";
+});
+
 // function to create a circular segment
 function createSegment(
   innerRadius,
@@ -106,11 +117,18 @@ function createSegment(
 }
 
 // function to create text labels
-function createLabel(text, radius, angle, height) {
+function createLabel(text, radius, angle, height, description) {
   const element = document.createElement("div");
 
   element.textContent = text;
   element.className = "calendar-label";
+
+  // open description popup when clicked
+  element.addEventListener("click", () => {
+    popupTitle.textContent = text;
+    popupDescription.textContent = description;
+    popup.style.display = "block";
+  });
 
   const label = new CSS2DObject(element);
 
@@ -152,6 +170,7 @@ calendar.seasons.forEach((season, seasonIndex) => {
     4.1,
     (startAngle + endAngle) / 2,
     0.4,
+    season.description,
   );
 
   seasonGroup.add(seasonLabel);
@@ -175,12 +194,17 @@ calendar.seasons.forEach((season, seasonIndex) => {
     );
 
     monthMesh.position.y = 0.35; // raise month layer
-    monthMesh.userData.name = month; // store month name for future interactions
 
     seasonGroup.add(monthMesh); // add month to season group
 
     // create month label
-    const monthLabel = createLabel(month, 2, (monthStart + monthEnd) / 2, 0.75);
+    const monthLabel = createLabel(
+      month.name,
+      2,
+      (monthStart + monthEnd) / 2,
+      0.75,
+      month.description,
+    );
 
     seasonGroup.add(monthLabel);
   });
