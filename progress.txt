@@ -1,0 +1,12 @@
+To do:
+-nav bar:
+    -toggle language button 
+        -> latin
+        -> english
+        -> french
+        -> arabic
+    -about section 
+        -> history of calendar (julian calendar)
+        -> amazigh variant choice (riffian) and months/seasons in other amazigh languages
+        -> Amazigh year explanation (current year -> 2976) source: https://amazighcalendar.sourceforge.io/
+-source section with documentation 
