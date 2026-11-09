@@ -9,4 +9,4 @@ To do:
         -> history of calendar (julian calendar)
         -> amazigh variant choice (riffian) and months/seasons in other amazigh languages
         -> Amazigh year explanation (current year -> 2976) source: https://amazighcalendar.sourceforge.io/
--source section with documentation 
+    -source section with documentation -> https://www.lematindz.net/19586-les-origines-du-calendrier-amazigh/
