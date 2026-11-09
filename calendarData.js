@@ -3,7 +3,7 @@ export const calendar = {
   seasons: [
     {
       // winter
-      name: "Tagrest",
+      name: "ⵜⴰⴳⵔⵙⵜ (Tagrest)",
       color: "#5B62DE",
       months: [
         "Nwambir", // november
@@ -13,7 +13,7 @@ export const calendar = {
     },
     {
       // spring
-      name: "Tafsut",
+      name: "ⵜⴰⴼⵙⵓⵜ (Tafsut)",
       color: "#54BA57",
       months: [
         "Yebrayer", // february
@@ -23,7 +23,7 @@ export const calendar = {
     },
     {
       // summer
-      name: "Anebdu",
+      name: "ⴰⵏⴱⴷⵓ (Anebdu)",
       color: "#F2E96B",
       months: [
         "May", // may
@@ -33,7 +33,7 @@ export const calendar = {
     },
     {
       // autumn
-      name: "Amwal",
+      name: "ⴰⵎⵡⴰⵍ (Amwal)",
       color: "#e6761c",
       months: [
         "ɣuct", // august
