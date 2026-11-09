@@ -1,3 +1,5 @@
+# main.js notes
+
 ## 3 Dimensions
 
 Three directions:

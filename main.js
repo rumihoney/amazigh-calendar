@@ -188,20 +188,11 @@ calendar.seasons.forEach((season, seasonIndex) => {
   wheel.add(seasonGroup); // add season group to calendar
 });
 
-// create central circular hub
-const hub = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.85, 0.85, 0.5, 64),
-  new THREE.MeshStandardMaterial({ color: 0x888888 }),
-);
-
-hub.position.y = 0.3; // position hub above calendar
-wheel.add(hub); // add hub to calendar
-
 // create central icon
-// const icon = createLabel("☀️", 0, 0, 0.65);
-// icon.element.style.fontSize = "40px";
+const icon = createLabel("☀", 0, 0, 0.65);
+icon.element.style.fontSize = "40px";
 
-// wheel.add(icon);
+wheel.add(icon);
 
 // calendar animation
 const clock = new THREE.Clock();
