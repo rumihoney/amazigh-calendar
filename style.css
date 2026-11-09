@@ -15,7 +15,17 @@ h1 {
   font-size: 40px;
   text-align: center;
 }
+
 #scene {
-  width: 100vw;
-  height: 100vh;
+  position: relative;
+}
+
+.calendar-label {
+  color: white;
+  text-shadow: 1px 1px 3px black;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-align: center;
 }

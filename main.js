@@ -1,6 +1,10 @@
 import * as THREE from "three"; // import everything (*) from three and name collection THREE
-import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // import orbitcontrols for interaction with scene
+import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // import OrbitControls for interaction with scene
 import { calendar } from "./calendarData.js"; // import calendarData js script
+import {
+  CSS2DRenderer,
+  CSS2DObject,
+} from "three/addons/renderers/CSS2DRenderer.js"; // import tools for displaying HTML labels in 3D scene
 
 // create scene
 const scene = new THREE.Scene();
@@ -13,32 +17,43 @@ const camera = new THREE.PerspectiveCamera(
   1000,
 );
 
-// camera location in the scene (x, y, z) positions and depth
+// camera location in the scene (x, y, z)
 camera.position.set(8, 7, 8);
 
-// renderer
+// create renderer: display 3D calendar
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 
+// set renderer's dimensions to match browser window
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
+// add renderer canvas to HTML element
 document.getElementById("scene").appendChild(renderer.domElement);
+
+// label renderer: displays the HTML text and icons
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(window.innerWidth, window.innerHeight);
+
+// position labels over the 3D scene
+labelRenderer.domElement.style.position = "absolute";
+labelRenderer.domElement.style.top = "0";
+labelRenderer.domElement.style.left = "0";
+labelRenderer.domElement.style.pointerEvents = "none";
+
+document.getElementById("scene").appendChild(labelRenderer.domElement);
 
 // mouse controls
 const controls = new OrbitControls(camera, renderer.domElement);
-
-controls.enableDamping = true;
-controls.enablePan = false;
+controls.enableDamping = true; // enable smooth camera movement
+controls.enablePan = false; // disable moving camera sideways
 
 // lighting
-const ambientLight = new THREE.AmbientLight(0xffffff, 2);
-scene.add(ambientLight);
+scene.add(new THREE.AmbientLight(0xffffff, 2)); // add general lighting
 
 const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
-directionalLight.position.set(5, 10, 5);
+directionalLight.position.set(5, 10, 5); // set light position
 scene.add(directionalLight);
 
-// creating the calendar group
+// create calendar group
 const wheel = new THREE.Group();
 scene.add(wheel);
 
@@ -51,8 +66,9 @@ function createSegment(
   color,
   height,
 ) {
-  const shape = new THREE.Shape();
+  const shape = new THREE.Shape(); // create empty 2D shape
 
+  // draw outer edge of the segment
   shape.moveTo(
     outerRadius * Math.cos(startAngle),
     outerRadius * Math.sin(startAngle),
@@ -60,62 +76,95 @@ function createSegment(
 
   shape.absarc(0, 0, outerRadius, startAngle, endAngle, false);
 
+  // connect outer edge to inner edge
   shape.lineTo(
     innerRadius * Math.cos(endAngle),
     innerRadius * Math.sin(endAngle),
   );
 
+  // draw inner edge of the segment
   shape.absarc(0, 0, innerRadius, endAngle, startAngle, true);
 
-  shape.closePath();
+  shape.closePath(); // connect the starting and ending points
 
+  // turn 2D shape into 3D geometry
   const geometry = new THREE.ExtrudeGeometry(shape, {
     depth: height,
     bevelEnabled: false,
-    curveSegments: 24,
   });
 
-  geometry.rotateX(-Math.PI / 2);
+  geometry.rotateX(-Math.PI / 2); // rotate shape to lie horizontally
 
+  // create material for the segment
   const material = new THREE.MeshStandardMaterial({
     color: color,
     roughness: 0.6,
     metalness: 0.1,
   });
 
-  return new THREE.Mesh(geometry, material);
+  return new THREE.Mesh(geometry, material); // combine geometry and material
 }
 
-// generating the seasons and months
-const seasonAngle = (Math.PI * 2) / calendar.seasons.length;
+// function to create text labels
+function createLabel(text, radius, angle, height) {
+  const element = document.createElement("div");
+
+  element.textContent = text;
+  element.className = "calendar-label";
+
+  const label = new CSS2DObject(element);
+
+  // position label around the circular calendar
+  label.position.set(
+    radius * Math.cos(angle),
+    height,
+    -radius * Math.sin(angle),
+  );
+
+  return label;
+}
+
+// generate seasons and months
+const seasonAngle = (Math.PI * 2) / calendar.seasons.length; // divide circle equally between seasons
 
 calendar.seasons.forEach((season, seasonIndex) => {
-  const seasonGroup = new THREE.Group();
+  const seasonGroup = new THREE.Group(); // create group for each season
 
+  // calculate season's starting and ending angles
   const startAngle = -Math.PI / 2 + seasonIndex * seasonAngle;
   const endAngle = startAngle + seasonAngle;
 
-  // creating the primary season segment
-  const seasonMesh = createSegment(
-    3.2,
-    5,
-    startAngle + 0.01,
-    endAngle - 0.01,
-    season.color,
-    0.3,
+  // create primary season segment
+  seasonGroup.add(
+    createSegment(
+      3.2,
+      5,
+      startAngle + 0.01,
+      endAngle - 0.01,
+      season.color,
+      0.3,
+    ),
   );
 
-  seasonMesh.position.y = 0;
+  // create season label
+  const seasonLabel = createLabel(
+    season.name,
+    4.1,
+    (startAngle + endAngle) / 2,
+    0.4,
+  );
 
-  seasonGroup.add(seasonMesh);
+  seasonGroup.add(seasonLabel);
 
-  // dividing the season into three months
+  // divide season into its months
   const monthAngle = seasonAngle / season.months.length;
 
   season.months.forEach((month, monthIndex) => {
+    // calculate month's starting and ending angles
     const monthStart = startAngle + monthIndex * monthAngle;
     const monthEnd = monthStart + monthAngle;
 
+    // create month segment
     const monthMesh = createSegment(
       0.9,
       3,
@@ -125,51 +174,53 @@ calendar.seasons.forEach((season, seasonIndex) => {
       0.3,
     );
 
-    // raise the month layer
-    monthMesh.position.y = 0.35;
+    monthMesh.position.y = 0.35; // raise month layer
+    monthMesh.userData.name = month; // store month name for future interactions
 
-    // store the month name for future interactions
-    monthMesh.userData.name = month;
+    seasonGroup.add(monthMesh); // add month to season group
 
-    seasonGroup.add(monthMesh);
+    // create month label
+    const monthLabel = createLabel(month, 2, (monthStart + monthEnd) / 2, 0.75);
+
+    seasonGroup.add(monthLabel);
   });
 
-  wheel.add(seasonGroup);
+  wheel.add(seasonGroup); // add season group to calendar
 });
 
-// central circular hub
-const hubGeometry = new THREE.CylinderGeometry(0.85, 0.85, 0.5, 64);
+// create central circular hub
+const hub = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.85, 0.85, 0.5, 64),
+  new THREE.MeshStandardMaterial({ color: 0x888888 }),
+);
 
-const hubMaterial = new THREE.MeshStandardMaterial({
-  color: 0x888888,
-});
+hub.position.y = 0.3; // position hub above calendar
+wheel.add(hub); // add hub to calendar
 
-const hub = new THREE.Mesh(hubGeometry, hubMaterial);
+// create central icon
+// const icon = createLabel("☀️", 0, 0, 0.65);
+// icon.element.style.fontSize = "40px";
 
-hub.position.y = 0.3;
-
-wheel.add(hub);
+// wheel.add(icon);
 
 // calendar animation
 const clock = new THREE.Clock();
 
 function animate() {
-  const elapsed = clock.getElapsedTime();
+  wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float
 
-  wheel.position.y = Math.sin(elapsed) * 0.08;
-
-  controls.update();
-
-  renderer.render(scene, camera);
+  controls.update(); // update mouse controls
+  renderer.render(scene, camera); // render 3D scene
+  labelRenderer.render(scene, camera); // render HTML labels
 }
 
-renderer.setAnimationLoop(animate);
+renderer.setAnimationLoop(animate); // start animation loop
 
-// making the scene responsive
+// make scene responsive to browser resizing
 window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = window.innerWidth / window.innerHeight; // update camera proportions
+  camera.updateProjectionMatrix(); // update camera settings
 
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(window.innerWidth, window.innerHeight); // resize 3D renderer
+  labelRenderer.setSize(window.innerWidth, window.innerHeight); // resize label renderer
 });
