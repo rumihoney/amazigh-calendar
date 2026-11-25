@@ -1,4 +1,5 @@
-// export so other js file can access it
+// amazigh calendar data object
+// exporting -> other js file can access it
 export const calendar = {
   seasons: [
     {
@@ -40,8 +41,8 @@ export const calendar = {
       ],
     },
     {
-      // autumn
-      name: "ⴰⵎⵡⴰⵍ (Amwal)",
+      // autumn / fall
+      name: "ⴰⵎⵡⴰⵍ (Amwal)", // also spelled ⴰⵎⵡⴰⵏ (Amwan)
       color: "#e6761c",
       description: "Description of the autumn season.",
       months: [
@@ -52,3 +53,5 @@ export const calendar = {
     },
   ],
 };
+
+// leaving the descriptions in English for now until I add a navbar with language toggle option
