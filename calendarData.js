@@ -6,15 +6,23 @@ export const calendar = {
       // winter
       name: "ⵜⴰⴳⵔⵙⵜ (Tagrest)",
       color: "#5B62DE",
-      description: "Winter begins on November 16",
+      description: "The winter season which begins on November 16",
       months: [
-        { name: "Nwambir", description: "Description of Nwambir." }, // november
-        { name: "Dujembir", description: "Description of Dujembir." }, // december
+        {
+          name: "Nwambir",
+          description:
+            "ⵏⵡⴰⵎⴱⵉⵔ (November) — The beginning of the winter agricultural season. Farmers prepare the soil, sow cereals, and benefit from the first rains.",
+        }, // november
+        {
+          name: "Dujembir",
+          description:
+            "ⴷⵓⵊⴻⵎⴱⵉⵔ (December) — A cold and rainy period. Winter crops continue growing, while farmers monitor rainfall and protect their fields.",
+        }, // december
         {
           // january
           name: "Yennayer",
           description:
-            "The first day of the year which corresponds to the Gregorian January 14",
+            "ⵢⴻⵏⵏⴰⵢⴻⵔ (January) — The Amazigh New Year, traditionally celebrated on January 12 (Algeria) or the 14 (Morocco). A time associated with renewal, agricultural abundance, and hopes for a prosperous harvest.",
         },
       ],
     },
@@ -22,36 +30,76 @@ export const calendar = {
       // spring
       name: "ⵜⴰⴼⵙⵓⵜ (Tafsut)",
       color: "#54BA57",
-      description: "Spring begins on February 15",
+      description: "The spring season which begins on February 15",
       months: [
-        { name: "Yebrayer", description: "Description of Yebrayer." }, // february
-        { name: "Mares", description: "Description of Mares." }, // march
-        { name: "Yebrir", description: "Description of Yebrir." }, // april
+        {
+          name: "Yebrayer",
+          description:
+            "ⵢⴻⴱⵔⴰⵢⴻⵔ (February) — Spring approaches. Crops develop, fruit trees begin flowering, and farmers prepare their fields for the coming growing season.",
+        }, // february
+        {
+          name: "Mares",
+          description:
+            "ⵎⴰⵔⴻⵙ (March) — A period of active agricultural growth. Farmers tend to cereal fields, orchards, and vegetable crops.",
+        }, // march
+        {
+          name: "Yebrir",
+          description:
+            "ⵢⴻⴱⵔⵉⵔ (April) — Spring reaches its height. Vegetation flourishes, flowering continues, and agricultural activities become increasingly important.",
+        }, // april
       ],
     },
     {
       // summer
-      name: "ⴰⵏⴱⴷⵓ (Anebdu)",
+      name: "ⴰⵏⴱⴷⵓ (Anebdu) / ⵉⵡⵉⵍⴻⵏ (Iwilen)",
       color: "#F2E96B",
-      description: "Description of the summer season.",
+      description:
+        "Summer begins on May 16. A hot and dry season associated with crop harvesting, grain storage, and the ripening of summer fruits.",
       months: [
-        { name: "May", description: "Description of May." }, // may
-        { name: "Yunyu", description: "Description of Yunyu." }, // june
-        { name: "Yulyuz", description: "Description of Yulyuz." }, // july
+        {
+          name: "May",
+          description:
+            "ⵎⴰⵢ (May) — Cereal crops mature and harvesting preparations begin. Farmers monitor the ripening of grains and tend to summer crops.",
+        }, // may
+        {
+          name: "Yunyu",
+          description:
+            "ⵢⵓⵏⵢⵓ (June) — The cereal harvest takes place in many regions. Grain is collected, dried, and stored for the coming year.",
+        }, // june
+        {
+          name: "Yulyuz",
+          description:
+            "ⵢⵓⵍⵢⵓⵣ (July) — A hot and dry period. Farmers focus on irrigation, harvesting summer produce, and preparing for the autumn agricultural cycle.",
+        }, // july
       ],
     },
     {
       // autumn / fall
       name: "ⴰⵎⵡⴰⵍ (Amwal)", // also spelled ⴰⵎⵡⴰⵏ (Amwan)
       color: "#f87e0d",
-      description: "Description of the autumn season.",
+      description:
+        "Autumn begins on August 16. A transitional season associated with the end of summer, preparation of agricultural land, and the return of autumn rains.",
       months: [
-        { name: "ɣuct", description: "Description of ɣuct." }, // august
-        { name: "cutembir", description: "Description of cutembir." }, // september
-        { name: "ktuber", description: "Description of ktuber." }, // october
+        {
+          name: "ɣuct",
+          description:
+            "ⵖⵓⵛⵜ (August) — The summer heat begins to ease. Farmers prepare the soil, collect late summer produce, and anticipate the first autumn rains.",
+        }, // august
+        {
+          name: "cutembir",
+          description:
+            "ⵛⵓⵜⴻⵎⴱⵉⵔ (September) — The agricultural cycle begins anew. Soil preparation and cereal sowing take place as rainfall returns.",
+        }, // september
+        {
+          name: "ktuber",
+          description:
+            "ⴽⵜⵓⴱⴻⵔ (October) — Autumn rains support the beginning of the new growing season. Farmers continue sowing cereals and preparing fields for winter.",
+        }, // october
       ],
     },
   ],
 };
 
 // leaving the descriptions in English for now until I add language toggle option
+
+// ⵜⴰⵡⴰⵢⵢⵓⵔⵜ ⵏ ⵉⵎⴰⵣⵉⵖⴻⵏ (Tawayyurt n Imaziɣen) تقويم أمازيغي -> Amazigh Calendar

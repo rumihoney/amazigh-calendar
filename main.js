@@ -41,19 +41,22 @@ labelRenderer.domElement.style.pointerEvents = "none"; // prevent label layer to
 
 container.appendChild(labelRenderer.domElement);
 
-// mouse controls connected to camera
+// mouse controls
+// // OrbitControls -> allows users to rotate their view around calendar by dragging mouse
 const controls = new OrbitControls(camera, renderer.domElement);
-
-// OrbitControls -> allows users to rotate their view around calendar by dragging mouse
 
 controls.enableDamping = true; // enable smooth camera movement
 controls.enablePan = false; // disable moving camera sideways
 
-// lighting
-scene.add(new THREE.AmbientLight(0xffffff, 2)); // add general lighting
+// Lighting
+// general light
+const ambientLight = new THREE.AmbientLight(0xffffff, 2); // 0xffffff -> white light /  2 -> intensity
+scene.add(ambientLight);
+// alternative -> scene.add(new THREE.AmbientLight(0xffffff, 2));
 
+// directional light
 const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
-directionalLight.position.set(5, 10, 5); // set light position
+directionalLight.position.set(5, 10, 5);
 scene.add(directionalLight);
 
 // create calendar group

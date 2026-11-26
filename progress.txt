@@ -1,24 +1,32 @@
 To do:
-- make footer appear (currently obstructed by 3D scene)
-- [x] add a startup popup guiding the user "drag mouse to rotate calendar"
-- add description to each popup
-- [x] nav bar:
-    - [x] toggle language button 
+[ ] make footer appear (currently obstructed by 3D scene)
+[x] add a startup popup guiding the user "drag mouse to rotate calendar"
+[ ] add description to each popup (added placeholders)
+    -> add images for reference of the season or month e.g., plant harvest
+    -> bonus content: clicking the sun icon generates a popup about Tafukt
+    
+[x] nav bar:
+    [x] toggle language button 
         -> add class="active" for language in use
         -> tifinagh script amazigh
         -> latinized amazigh
         -> english translation
         -> french translation
         -> arabic
-    - History section 
+
+    [ ] History section 
         -> history of calendar (julian calendar)
         -> amazigh variant choice (riffian) and months/seasons in other amazigh languages
-    - Seasons section
-        -> agricultural seasons explained in detail
-    - Timeline section
+        -> arabic influence over centuries
+
+    [ ] Seasons section
+        -> agricultural seasons explained in more details than popups
+
+    [ ] Timeline section
         -> Months 
         -> Amazigh year explanation (current year -> 2976) source: https://amazighcalendar.sourceforge.io/
-    - Sources:
+
+    [ ] Sources (documentation):
         -> calendar: 
         https://www.lematindz.net/19586-les-origines-du-calendrier-amazigh/
         https://en.wikipedia.org/wiki/Berber_calendar
