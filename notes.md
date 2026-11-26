@@ -68,7 +68,9 @@ const camera = new THREE.PerspectiveCamera(
 
 ### Lighting
 
-It makes objects visible and gives them shading
+It makes objects visible and gives them shading. In this project there are two light sources:
+- Ambient Light → It illuminates objects from all directions.
+- Directional Light → It comes from a particular direction like sunlight and gives the object more depth and shading.
 
 ### Renderer
 
