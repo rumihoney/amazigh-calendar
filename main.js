@@ -241,7 +241,7 @@ wheel.add(icon);
 const clock = new THREE.Clock();
 
 function animate() {
-  wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float
+  wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float up/down
 
   controls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene
