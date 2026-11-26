@@ -54,4 +54,4 @@ export const calendar = {
   ],
 };
 
-// leaving the descriptions in English for now until I add a navbar with language toggle option
+// leaving the descriptions in English for now until I add language toggle option

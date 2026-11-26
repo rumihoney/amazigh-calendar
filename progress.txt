@@ -1,18 +1,24 @@
 To do:
-- add a startup popup guiding the user to click and drag to navigate the calendar and click labels
+- make footer appear (currently obstructed by 3D scene)
+- [x] add a startup popup guiding the user "drag mouse to rotate calendar"
 - add description to each popup
-- nav bar:
-    -toggle language button 
-        -> tifinagh script
+- [x] nav bar:
+    - [x] toggle language button 
+        -> add class="active" for language in use
+        -> tifinagh script amazigh
         -> latinized amazigh
-        -> english
-        -> french
+        -> english translation
+        -> french translation
         -> arabic
-    -about section 
+    - History section 
         -> history of calendar (julian calendar)
         -> amazigh variant choice (riffian) and months/seasons in other amazigh languages
+    - Seasons section
+        -> agricultural seasons explained in detail
+    - Timeline section
+        -> Months 
         -> Amazigh year explanation (current year -> 2976) source: https://amazighcalendar.sourceforge.io/
-    -sources:
+    - Sources:
         -> calendar: 
         https://www.lematindz.net/19586-les-origines-du-calendrier-amazigh/
         https://en.wikipedia.org/wiki/Berber_calendar

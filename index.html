@@ -15,11 +15,12 @@
     </script>
   </head>
   <body>
+    <!-- navigation bar -->
     <header class="navbar">
       <!-- add amazigh logo here -->
-      <a>Amazigh Calendar</a>
+      <!-- the page title will work as a home button or "reset" -->
+      <a href="index.html">Amazigh Calendar</a>
 
-      <!-- navigation links -->
       <nav class="nav-menu">
         <div class="nav-links">
           <a href="history.html">History</a>
@@ -28,15 +29,22 @@
           <a href="sources.html">Sources</a>
         </div>
       </nav>
+
+      <!-- language mode -->
+      <button id="toggle-language">
+        <span id="tif">Tif</span>
+        <span id="lat">Lat</span>
+        <span id="en" class="active">En</span>
+      </button>
     </header>
 
     <!-- startup popup -->
     <div id="start-popup" class="popup">
       <button class="close-popup">×</button>
-      <h2>Welcome to the Amazigh Calendar</h2>
+      <h2>Welcome to the Interactive Amazigh Calendar!</h2>
       <p>
-        Drag to rotate, scroll to zoom, and click on any season or month to
-        learn more.
+        Drag to rotate, scroll to zoom in/out, and click on any season, month,
+        or links to learn more.
       </p>
     </div>
 
@@ -53,11 +61,16 @@
     <!-- container where 3D scene appears -->
     <div id="scene"></div>
 
+    <!-- Footer -->
     <footer>
-      <!-- <p>
+      <p data-translate="copyright">
+        Copyright © 2026 Roumaissaa Lassal — All Rights Reserved
+
+        <!-- <p>
       3D Model: Fireball Energy Sphere by dabori, licensed under
       <a href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a>.
       </p> -->
+      </p>
     </footer>
   </body>
 </html>

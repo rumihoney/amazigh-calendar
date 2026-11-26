@@ -21,12 +21,10 @@ const camera = new THREE.PerspectiveCamera(
 // camera location in the scene (x, y, z)
 camera.position.set(8, 7, 8);
 
-// renderer variable: display 3D calendar
+// 3D renderer variable: display calendar
 const renderer = new THREE.WebGLRenderer({ antialias: true }); // antialias: true -> smoother edges
-
 // set renderer's dimensions to match browser window
 renderer.setSize(window.innerWidth, window.innerHeight);
-
 // add renderer canvas to HTML element
 container.appendChild(renderer.domElement);
 
@@ -35,15 +33,18 @@ const labelRenderer = new CSS2DRenderer();
 labelRenderer.setSize(window.innerWidth, window.innerHeight);
 
 // position labels over the 3D scene
+// modifying CSS properties directly in js
 labelRenderer.domElement.style.position = "absolute";
 labelRenderer.domElement.style.top = "0";
 labelRenderer.domElement.style.left = "0";
-labelRenderer.domElement.style.pointerEvents = "none";
+labelRenderer.domElement.style.pointerEvents = "none"; // prevent label layer to intercept mouse interaction
 
 container.appendChild(labelRenderer.domElement);
 
 // mouse controls connected to camera
 const controls = new OrbitControls(camera, renderer.domElement);
+
+// OrbitControls -> allows users to rotate their view around calendar by dragging mouse
 
 controls.enableDamping = true; // enable smooth camera movement
 controls.enablePan = false; // disable moving camera sideways

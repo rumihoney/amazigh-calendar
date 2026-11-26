@@ -9,6 +9,32 @@ body {
   background: #151515;
 }
 
+/* language toggle */
+#toggle-language {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background-color: #222;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+#toggle-language span {
+  padding: 5px;
+  border-radius: 50px;
+  color: #888;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+}
+
+/* highlight selected/active language */
+/* #toggle-language .active {
+  background-color: #ddd;
+  color: black;
+} */
+
+/* navigation links */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -87,6 +113,7 @@ body {
 }
 
 /* Block label clicks while the startup popup is still open */
+
 /* body:has(#start-popup:not([style*="display: none"])) .calendar-label {
   pointer-events: none;
 } */
@@ -137,4 +164,10 @@ body {
   color: #555;
   border: none;
   cursor: pointer;
+}
+
+footer {
+  color: rgb(177, 175, 175);
+  text-align: center;
+  padding: 3rem 1rem;
 }

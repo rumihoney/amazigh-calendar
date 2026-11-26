@@ -1,8 +1,8 @@
 # Amazigh Calendar
 
-**Goal:** make a multilingual visual representation of the amazigh agricultural calendar and add popups describing the cultural and historical origins of the calendar.
+**Goal:** make an interactive multilingual visual representation of the amazigh agricultural calendar with popups and links describing the cultural and historical origins of the calendar.
 
-**Multilingual aspect:** available resources of the calendar are either in Tifinagh script, latinized Amazigh languages or Arabic. By making an online interactive calendar in multiple languages, Amazigh folks who cannot read Tifinagh or Arabic will be able to understand the content. Moreover, there are over 20 Amazigh variants, this calendar will attempt to showcase the linguistic diversity of amazigh languages as well.
+**Multilingual aspect:** this calendar is scarcely documented online and the few available visual representations are either in Tifinagh script, latinized Amazigh languages or Arabic. By making an online interactive calendar in multiple languages, Amazigh folks who cannot read Tifinagh or Arabic will be able to understand the content. Moreover, there are over 20 Amazigh variants, this calendar will attempt to showcase the linguistic diversity of amazigh languages.
 
 Last but not least, this project is also an attempt to bring awareness to the Indigenous people of North Africa and open the discussion on a topic I find rather interesting: how the Amazigh calendar is one of the last surviving remnants of the Julian Calendar still in use today.
 
@@ -12,11 +12,11 @@ The project is essentially made of five systems:
 
 1. **3D environment** → The scene, camera, renderer and lighting.
 2. **Calendar geometry** → The circular shapes that make up the seasons and months.
-3. **Calendar labels** → The HTML test positioned over the calendar.
-4. **Interactions** → The mouse controls and clickable popup descriptions.
+3. **Calendar labels** → The HTML text positioned over the calendar.
+4. **Interactions** → The mouse controls and clickable popup descriptions and navigation bar.
 5. **Animation and responsiveness** → The floating movement and browser resizing.
 
-In order to achieve this, the [Three.js](https://threejs.org/manual/) library will be used.
+[Three.js](https://threejs.org/manual/) was used to achieve this project. Note that it is still in early development.
 
 ## Three.js
 
@@ -29,6 +29,8 @@ Three directions:
 - X = left and right (width)
 - Y = up and down (height)
 - Z = forward and backward (depth)
+
+![alt text](image.png)
 
 Since CSS mostly works with horizontal and vertical positioning, Three.js will position an object in all three directions rendering 3D.
 
@@ -70,7 +72,7 @@ It makes objects visible and gives them shading
 
 ### Renderer
 
-Draws the 3D scene on website
+A 3D renderer (or rendering engine) takes a 3D scene—including models, textures, lights, and camera angles—and calculates how light interacts with it to generate a 2D image or animation.
 
 ```JavaScript
 const renderer = new THREE.WebGLRenderer({
@@ -78,7 +80,14 @@ const renderer = new THREE.WebGLRenderer({
 });
 ```
 
-- `antialias: true` → helps smooth the edges of objects so they don't look jagged
+- `antialias: true` → helps smooth the edges of objects so they don't look jagged.
+
+This calendar uses two different renderers:
+
+- WebGLRenderer → 3D calendar geometry, colours, materials and lighting.
+- CSS2D Renderer → HTML labels: season names, months names, nav bar, etc.
+
+I needed to use two renderers because Three.js doesn't turn regular HTML text into 3D geometry. In this case, CSS2DRenderer is used to position the text elements over the 3D elements.
 
 ### Geometry
 
