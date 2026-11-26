@@ -1,4 +1,26 @@
-# main.js notes
+# Amazigh Calendar
+
+**Goal:** make a multilingual visual representation of the amazigh agricultural calendar and add popups describing the cultural and historical origins of the calendar.
+
+**Multilingual aspect:** available resources of the calendar are either in Tifinagh script, latinized Amazigh languages or Arabic. By making an online interactive calendar in multiple languages, Amazigh folks who cannot read Tifinagh or Arabic will be able to understand the content. Moreover, there are over 20 Amazigh variants, this calendar will attempt to showcase the linguistic diversity of amazigh languages as well.
+
+Last but not least, this project is also an attempt to bring awareness to the Indigenous people of North Africa and open the discussion on a topic I find rather interesting: how the Amazigh calendar is one of the last surviving remnants of the Julian Calendar still in use today.
+
+The project is essentially made of five systems:
+
+## Five systems
+
+1. **3D environment** → The scene, camera, renderer and lighting.
+2. **Calendar geometry** → The circular shapes that make up the seasons and months.
+3. **Calendar labels** → The HTML test positioned over the calendar.
+4. **Interactions** → The mouse controls and clickable popup descriptions.
+5. **Animation and responsiveness** → The floating movement and browser resizing.
+
+In order to achieve this, the [Three.js](https://threejs.org/manual/) library will be used.
+
+## Three.js
+
+Three.js is a JavaScript library e.g., using `Math.random();` to generate a random number instead of writing your own function. Three.js works similarly, except it provides tools for 3D graphics. Think of a Unity scene.
 
 ## 3 Dimensions
 
@@ -9,10 +31,6 @@ Three directions:
 - Z = forward and backward (depth)
 
 Since CSS mostly works with horizontal and vertical positioning, Three.js will position an object in all three directions rendering 3D.
-
-## Three.js
-
-Three.js is a js library e.g., using `Math.random();` to generate a random number instead of writing your own function. Three.js works similarly, except it provides tools for 3D graphics. Think of a Unity scene\*
 
 ## Three.js architecture:
 

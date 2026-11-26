@@ -43,7 +43,7 @@ export const calendar = {
     {
       // autumn / fall
       name: "ⴰⵎⵡⴰⵍ (Amwal)", // also spelled ⴰⵎⵡⴰⵏ (Amwan)
-      color: "#e6761c",
+      color: "#f87e0d",
       description: "Description of the autumn season.",
       months: [
         { name: "ɣuct", description: "Description of ɣuct." }, // august

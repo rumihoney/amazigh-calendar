@@ -15,21 +15,49 @@
     </script>
   </head>
   <body>
+    <header class="navbar">
+      <!-- add amazigh logo here -->
+      <a>Amazigh Calendar</a>
+
+      <!-- navigation links -->
+      <nav class="nav-menu">
+        <div class="nav-links">
+          <a href="history.html">History</a>
+          <a href="seasons.html">Seasons</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="sources.html">Sources</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- startup popup -->
+    <div id="start-popup" class="popup">
+      <button class="close-popup">×</button>
+      <h2>Welcome to the Amazigh Calendar</h2>
+      <p>
+        Drag to rotate, scroll to zoom, and click on any season or month to
+        learn more.
+      </p>
+    </div>
+
+    <!-- calendar popup -->
+    <div id="calendar-popup" class="popup">
+      <button class="close-popup">×</button>
+      <h2 id="popup-title"></h2>
+      <p id="popup-description"></p>
+    </div>
+
     <!-- allow js modules to import Three.js -->
     <script type="module" src="main.js"></script>
 
     <!-- container where 3D scene appears -->
     <div id="scene"></div>
 
-    <!-- toggle popups -->
-    <div id="calendar-popup">
-      <button id="close-popup">×</button>
-      <h2 id="popup-title"></h2>
-      <p id="popup-description"></p>
-    </div>
+    <footer>
+      <!-- <p>
+      3D Model: Fireball Energy Sphere by dabori, licensed under
+      <a href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a>.
+      </p> -->
+    </footer>
   </body>
-  <p>
-    3D Model: Fireball Energy Sphere by dabori, licensed under
-    <a href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a>.
-  </p>
 </html>

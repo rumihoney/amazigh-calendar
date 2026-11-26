@@ -9,25 +9,71 @@ body {
   background: #151515;
 }
 
-/* h1 {
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  color: aliceblue;
-  font-size: 40px;
-  text-align: center;
-} */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 50px; /* separation between logo and links */
+  position: fixed;
+  top: 20px;
+  left: 50%;
+
+  transform: translateX(-50%);
+  z-index: 50;
+  width: fit-content;
+  padding: 12px 32px;
+
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+
+  background: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+}
+
+.nav-logo {
+  padding-right: 24px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-menu,
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navbar a {
+  position: relative;
+  line-height: 1; /* prevents vertical height stretching */
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar a:hover {
+  color: white;
+}
 
 #scene {
   position: relative;
 }
 
 .calendar-label {
-  color: white;
-  text-shadow: 1px 1px 3px black;
   font-family: Arial, sans-serif;
   font-size: 16px;
   font-weight: bold;
-  white-space: nowrap;
   text-align: center;
+  white-space: nowrap;
+  color: white;
+  text-shadow: 1px 1px 3px black;
   cursor: pointer;
   pointer-events: auto;
   transition:
@@ -40,24 +86,55 @@ body {
   transform: scale(1.15);
 }
 
+/* Block label clicks while the startup popup is still open */
+/* body:has(#start-popup:not([style*="display: none"])) .calendar-label {
+  pointer-events: none;
+} */
+
+#start-popup {
+  position: fixed;
+  top: 14%;
+  left: 2%;
+  z-index: 100;
+  width: 90%;
+  max-width: 400px;
+  padding: 24px 32px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  background: white;
+  color: #222;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+#start-popup h2,
+#calendar-popup h2 {
+  margin-bottom: 10px;
+}
+
 #calendar-popup {
   display: none;
   position: fixed;
   top: 50%;
   right: 5%;
   transform: translateY(-50%);
+  z-index: 10;
   width: 300px;
   padding: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
   background: white;
   color: #222;
   border-radius: 12px;
-  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-#close-popup {
+.close-popup {
   float: right;
-  border: none;
-  background: none;
   font-size: 24px;
+  background: none;
+  color: #555;
+  border: none;
   cursor: pointer;
 }

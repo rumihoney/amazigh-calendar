@@ -1,18 +1,19 @@
-import * as THREE from "three"; // import everything (*) from three and name collection THREE
-import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // import OrbitControls for interaction with scene
-import { calendar } from "./calendarData.js"; // import calendarData js script
+import * as THREE from "three"; // import everything (*) from three library, name collection 'THREE'
+import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // for interaction with scene & mouse
+import { calendar } from "./calendarData.js"; // import & access calendarData.js script
+
 import {
-  CSS2DRenderer,
-  CSS2DObject,
-} from "three/addons/renderers/CSS2DRenderer.js"; // import tools for displaying HTML labels in 3D scene
+  CSS2DRenderer, // display HTML elements over the 3D world
+  CSS2DObject, // position individual HTML elements inside the scene
+} from "three/addons/renderers/CSS2DRenderer.js"; // import tools for displaying HTML labels in the scene
 
-// create scene
-const scene = new THREE.Scene();
+const container = document.getElementById("scene"); // HTML container
+const scene = new THREE.Scene(); // scene
 
-// create camera
+// camera
 const camera = new THREE.PerspectiveCamera(
-  50,
-  window.innerWidth / window.innerHeight,
+  45, // field of view
+  window.innerWidth / window.innerHeight, // aspect ratio
   0.1,
   1000,
 );
@@ -20,14 +21,14 @@ const camera = new THREE.PerspectiveCamera(
 // camera location in the scene (x, y, z)
 camera.position.set(8, 7, 8);
 
-// create renderer: display 3D calendar
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+// renderer variable: display 3D calendar
+const renderer = new THREE.WebGLRenderer({ antialias: true }); // antialias: true -> smoother edges
 
 // set renderer's dimensions to match browser window
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 // add renderer canvas to HTML element
-document.getElementById("scene").appendChild(renderer.domElement);
+container.appendChild(renderer.domElement);
 
 // label renderer: displays the HTML text and icons
 const labelRenderer = new CSS2DRenderer();
@@ -39,10 +40,11 @@ labelRenderer.domElement.style.top = "0";
 labelRenderer.domElement.style.left = "0";
 labelRenderer.domElement.style.pointerEvents = "none";
 
-document.getElementById("scene").appendChild(labelRenderer.domElement);
+container.appendChild(labelRenderer.domElement);
 
-// mouse controls
+// mouse controls connected to camera
 const controls = new OrbitControls(camera, renderer.domElement);
+
 controls.enableDamping = true; // enable smooth camera movement
 controls.enablePan = false; // disable moving camera sideways
 
@@ -57,16 +59,29 @@ scene.add(directionalLight);
 const wheel = new THREE.Group();
 scene.add(wheel);
 
-// popup elements
+// calendar popup elements
 const popup = document.getElementById("calendar-popup");
 const popupTitle = document.getElementById("popup-title");
 const popupDescription = document.getElementById("popup-description");
-const closePopup = document.getElementById("close-popup");
+const closeButtons = document.querySelectorAll(".close-popup");
 
-// close popup
-closePopup.addEventListener("click", () => {
-  popup.style.display = "none";
+// controls.enabled = false; // pause camera while startPopup is open
+
+// close popup containing the clicked button
+closeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.closest(".popup").style.display = "none";
+    controls.enabled = true; // re-enable camera movement
+  });
 });
+
+// function to open calendar popup (seasons/months)
+function showPopup(title, description) {
+  popupTitle.textContent = title;
+  popupDescription.textContent = description;
+  popup.style.display = "block";
+  controls.enabled = false; // pause camera movement while popup is open
+}
 
 // function to create a circular segment
 function createSegment(
@@ -123,12 +138,12 @@ function createLabel(text, radius, angle, height, description) {
   element.textContent = text;
   element.className = "calendar-label";
 
-  // open description popup when clicked
-  element.addEventListener("click", () => {
-    popupTitle.textContent = text;
-    popupDescription.textContent = description;
-    popup.style.display = "block";
-  });
+  // open description popup when clicked (only if description exists)
+  if (description) {
+    element.addEventListener("click", () => {
+      showPopup(text, description);
+    });
+  }
 
   const label = new CSS2DObject(element);
 

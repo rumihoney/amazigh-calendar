@@ -1,7 +1,10 @@
 To do:
--nav bar:
+- add a startup popup guiding the user to click and drag to navigate the calendar and click labels
+- add description to each popup
+- nav bar:
     -toggle language button 
-        -> latin
+        -> tifinagh script
+        -> latinized amazigh
         -> english
         -> french
         -> arabic
@@ -9,4 +12,9 @@ To do:
         -> history of calendar (julian calendar)
         -> amazigh variant choice (riffian) and months/seasons in other amazigh languages
         -> Amazigh year explanation (current year -> 2976) source: https://amazighcalendar.sourceforge.io/
-    -source section with documentation -> https://www.lematindz.net/19586-les-origines-du-calendrier-amazigh/
+    -sources:
+        -> calendar: 
+        https://www.lematindz.net/19586-les-origines-du-calendrier-amazigh/
+        https://en.wikipedia.org/wiki/Berber_calendar
+        -> Three.js documentation:
+        https://threejs.org/manual/
