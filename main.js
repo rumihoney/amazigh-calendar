@@ -43,10 +43,10 @@ container.appendChild(labelRenderer.domElement);
 
 // mouse controls
 // // OrbitControls -> allows users to rotate their view around calendar by dragging mouse
-const controls = new OrbitControls(camera, renderer.domElement);
+const mouseControls = new OrbitControls(camera, renderer.domElement);
 
-controls.enableDamping = true; // enable smooth camera movement
-controls.enablePan = false; // disable moving camera sideways
+mouseControls.enableDamping = true; // enable smooth camera movement
+mouseControls.enablePan = false; // disable moving camera sideways with right mouse button
 
 // Lighting
 // general light
@@ -69,22 +69,23 @@ const popupTitle = document.getElementById("popup-title");
 const popupDescription = document.getElementById("popup-description");
 const closeButtons = document.querySelectorAll(".close-popup");
 
-// controls.enabled = false; // pause camera while startPopup is open
+// mouseControls.enabled = false; // pause camera while startPopup is open
 
 // close popup containing the clicked button
-closeButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    btn.closest(".popup").style.display = "none";
-    controls.enabled = true; // re-enable camera movement
+closeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    button.closest(".popup").style.display = "none"; // hide the popup containing the clicked button
+    // popup.style.display = "none"; // hide the popup
+    mouseControls.enabled = true; // re-enable camera movement after popup closes
   });
 });
 
 // function to open calendar popup (seasons/months)
 function showPopup(title, description) {
-  popupTitle.textContent = title;
-  popupDescription.textContent = description;
-  popup.style.display = "block";
-  controls.enabled = false; // pause camera movement while popup is open
+  popupTitle.textContent = title; // change popup title
+  popupDescription.textContent = description; // change popup description
+  popup.style.display = "block"; // show popup
+  mouseControls.enabled = false; // pause camera movement while popup is open
 }
 
 // function to create a circular segment
@@ -96,34 +97,47 @@ function createSegment(
   color,
   height,
 ) {
-  const shape = new THREE.Shape(); // create empty 2D shape
+  const shape = new THREE.Shape(); // create empty 2D shape (blank piece of paper for outline)
 
-  // draw outer edge of the segment
+  // position the starting point: draw outer edge of the segment
+  // moveTo() moves the positions to a coordinate
   shape.moveTo(
-    outerRadius * Math.cos(startAngle),
-    outerRadius * Math.sin(startAngle),
+    outerRadius * Math.cos(startAngle), // x coordinate
+    outerRadius * Math.sin(startAngle), // y coordinate
   );
 
+  // draw outer edge
   shape.absarc(0, 0, outerRadius, startAngle, endAngle, false);
 
   // connect outer edge to inner edge
+  // lineTo() draws a straight line from current coodinate points (point to point)
   shape.lineTo(
     innerRadius * Math.cos(endAngle),
     innerRadius * Math.sin(endAngle),
   );
 
-  // draw inner edge of the segment
+  // draw inner edge
+  // absarc() draws an arc (part of a circle) from the current position to the specified angle
+  // it uses absolute coordinates for its centre
   shape.absarc(0, 0, innerRadius, endAngle, startAngle, true);
 
-  shape.closePath(); // connect the starting and ending points
+  // connect start and end points (close the shape)
+  shape.closePath();
 
   // turn 2D shape into 3D geometry
+  // declare variable 'geometry'
+  // and call a *constructor function to create a new instance of THREE.ExtrudeGeometry
+  // ExtrudeGeometry() takes a 2D shape and extrudes it into 3D geometry -> gives it depth
   const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth: height,
-    bevelEnabled: false,
+    depth: height, // segment thickness
+    bevelEnabled: false, // sharp edges
   });
 
-  geometry.rotateX(-Math.PI / 2); // rotate shape to lie horizontally
+  // rotate shape to lie horizontally
+  // default orientation is vertical (z-axis)
+  // rotateX() rotates the geometry around the x-axis
+  // (Math.PI / 2 radians) -> -90 degrees
+  geometry.rotateX(-Math.PI / 2);
 
   // create material for the segment
   const material = new THREE.MeshStandardMaterial({
@@ -174,12 +188,12 @@ calendar.seasons.forEach((season, seasonIndex) => {
   // create primary season segment
   seasonGroup.add(
     createSegment(
-      3.2,
-      5,
+      3.2, // inner radius
+      5, // outer radius
       startAngle + 0.01,
       endAngle - 0.01,
       season.color,
-      0.3,
+      0.4, // height
     ),
   );
 
@@ -243,7 +257,7 @@ const clock = new THREE.Clock();
 function animate() {
   wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float
 
-  controls.update(); // update mouse controls
+  mouseControls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene
   labelRenderer.render(scene, camera); // render HTML labels
 }
