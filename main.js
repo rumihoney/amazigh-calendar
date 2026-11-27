@@ -139,7 +139,7 @@ function createSegment(
   // (Math.PI / 2 radians) -> -90 degrees
   geometry.rotateX(-Math.PI / 2);
 
-  // create material for the segment
+  // create material for the segment (appearance)
   const material = new THREE.MeshStandardMaterial({
     color: color,
     roughness: 0.6,
