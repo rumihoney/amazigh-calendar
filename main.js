@@ -59,9 +59,9 @@ const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
 directionalLight.position.set(5, 10, 5);
 scene.add(directionalLight);
 
-// create calendar group
+// create main calendar group (parent)
 const wheel = new THREE.Group();
-scene.add(wheel);
+scene.add(wheel); // add calendar group to the scene
 
 // calendar popup elements
 const popup = document.getElementById("calendar-popup");
@@ -241,7 +241,7 @@ wheel.add(icon);
 const clock = new THREE.Clock();
 
 function animate() {
-  wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float up/down
+  wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float
 
   controls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene

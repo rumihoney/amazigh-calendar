@@ -69,6 +69,7 @@ const camera = new THREE.PerspectiveCamera(
 ### Lighting
 
 It makes objects visible and gives them shading. In this project there are two light sources:
+
 - Ambient Light → It illuminates objects from all directions.
 - Directional Light → It comes from a particular direction like sunlight and gives the object more depth and shading.
 
@@ -132,3 +133,27 @@ To turn geometry and material into a visible object → combine them
 ```JavaScript
 const mesh = new THREE.Mesh(geometry, material); // shape + surface
 ```
+
+## THREE.Group()
+
+A THREE.Group() is a container that allows us to organize multiple 3D objects together. The purpose of using one is to make ["working with groups of objects syntactically clearer"](https://threejs.org/docs/?q=group#Group) and easier to manage.
+
+![alt text](image-1.png)[figure source](https://www.shdev.blog/ko/post/threejs-scene-renderer-camera?utm_source=chatgpt.com)
+
+In this case:
+
+- `scene.add(wheel)` → adds the calendar to the scene
+- `wheel.add(seasonGroup)` → adds a season to the calendar
+- `seasonGroup.add(monthMesh)` → adds a month segment to its season
+
+## Local Server
+
+Before running the project into the local servert port (http://localhost:3000/), make sure to do the following:
+
+- Initialize npm: `npm init -y`, this creates a `package.json`
+- Install Three.js in the terminal: `npm install three`
+- Install Vite (as a development dependency): `npm install -D vite`
+- Start the server: `npx vite --port 3000`
+- Access project at `http://localhost:3000`
+
+* run `npm audit` to check for any known vulnerabilities.
