@@ -178,23 +178,29 @@ function createLabel(text, radius, angle, height, description) {
 }
 
 // generate seasons and months
-const seasonAngle = (Math.PI * 2) / calendar.seasons.length; // divide circle equally between seasons
+// divide circle equally between seasons
+// Math.PI * 2 = 360 degrees in radians -> full circle
+const seasonAngle = (Math.PI * 2) / calendar.seasons.length;
 
 calendar.seasons.forEach((season, seasonIndex) => {
   const seasonGroup = new THREE.Group(); // create group for each season
 
   // calculate season's starting and ending angles
+  // startAngle -> start at top of circle (-90 degrees)
+  // + (seasonIndex * seasonAngle) -> move clockwise for each season
+  // index 0 * seasonAngle = 0 + -90 = -90
+  // endAngle -> startAngle + seasonAngle -> full segment for the season
   const startAngle = -Math.PI / 2 + seasonIndex * seasonAngle;
   const endAngle = startAngle + seasonAngle;
 
-  // create primary season segment
+  // create primary season segment (refer to createSegment() function)
   seasonGroup.add(
     createSegment(
       3.2, // inner radius
       5, // outer radius
-      startAngle + 0.01,
-      endAngle - 0.01,
-      season.color,
+      startAngle + 0.01, // start angle position (where segment begins)
+      endAngle - 0.01, // end angle position (where segment ends)
+      season.color, // season color
       0.4, // height
     ),
   );
@@ -254,10 +260,10 @@ icon.element.style.fontSize = "40px";
 wheel.add(icon);
 
 // calendar animation
-const clock = new THREE.Clock();
+const clock = new THREE.Timer();
 
 function animate() {
-  wheel.position.y = Math.sin(clock.getElapsedTime()) * 0.08; // make calendar float
+  wheel.position.y = Math.sin(clock.getElapsed()) * 0.08; // make calendar float
 
   mouseControls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene

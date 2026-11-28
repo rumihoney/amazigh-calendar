@@ -145,6 +145,21 @@ In a nutshell:
 
 Note that it negative radius in order to match Three.js coordinate system because the z-axis is inverted in Three.js.
 
+_Three.js uses radians instead of degrees._
+To convert degrees to radians, multiply the degree value by `Math.PI / 180`:
+
+| Degrees | Radians           |
+| ------- | ----------------- |
+| 0°      | 0                 |
+| 90°     | `Math.PI / 2`     |
+| 180°    | `Math.PI`         |
+| 270°    | `Math.PI * 3 / 2` |
+| 360°    | `Math.PI * 2`     |
+
+The average of two boundaries is 45 degrees, which is `Math.PI / 4` in radians.
+
+![midpoint of a circle drawing](midpoint_circle.png)[figure source](https://www.geeksforgeeks.org/dsa/mid-point-circle-drawing-algorithm/)
+
 ### Materials
 
 Materials determine what the surface of an object looks like
