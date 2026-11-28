@@ -30,7 +30,7 @@ Three directions:
 - Y = up and down (height)
 - Z = forward and backward (depth)
 
-![alt text](image.png)
+![XYZ axis and cube illustration](xyz%20_axis.png) [figure source](https://en.ac-illust.com/clip-art/26700400/xyz-axis-and-cube-illustration)
 
 Since CSS mostly works with horizontal and vertical positioning, Three.js will position an object in all three directions rendering 3D.
 
@@ -94,7 +94,7 @@ I needed to use two renderers because Three.js doesn't turn regular HTML text in
 
 ### Geometry
 
-It defines the physical shape of an object
+### Geometry defines the physical shape of an object
 
 For example:
 
@@ -113,6 +113,37 @@ The arguments:
 - 5 → bottom radius
 - 1 → height
 - 64 → number of radial segments
+
+### Trigonometry recap
+
+```JavaScript
+label.position.set(
+  radius * Math.cos(angle),
+  height,
+  -radius * Math.sin(angle),
+);
+```
+
+![points on the axis](axis_points.png)[figure source](https://www.slideserve.com/kalani/13-2-angles-the-unit-circle-day-1?utm_source=chatgpt.com)
+
+- radius = 2 → closer to the centre
+- radius = 4 → further from the centre
+
+For example:
+
+- 0 radians = right side
+- `Math.PI / 2` → top of the circle (90 degrees)
+- `Math.PI` → left side of the circle (180 degrees)
+- `Math.PI * 3 / 2` → bottom of the circle (270 degrees)
+- `Math.PI * 1.5` → same as 3/2 = bottom of the circle (270 degrees)
+
+In a nutshell:
+
+- `radius * Math.cos(angle)` → calculate x coordinate/position
+- `height` → y coordinate
+- `-radius * Math.sin(angle)` → z coordinate
+
+Note that it negative radius in order to match Three.js coordinate system because the z-axis is inverted in Three.js.
 
 ### Materials
 
@@ -138,7 +169,7 @@ const mesh = new THREE.Mesh(geometry, material); // shape + surface
 
 A THREE.Group() is a container that allows us to organize multiple 3D objects together. The purpose of using one is to make ["working with groups of objects syntactically clearer"](https://threejs.org/docs/?q=group#Group) and easier to manage.
 
-![alt text](image-1.png)[figure source](https://www.shdev.blog/ko/post/threejs-scene-renderer-camera?utm_source=chatgpt.com)
+![parent and child group illustration](three_group.png)[figure source](https://www.shdev.blog/ko/post/threejs-scene-renderer-camera?utm_source=chatgpt.com)
 
 In this case:
 

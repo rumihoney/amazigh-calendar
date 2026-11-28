@@ -4,6 +4,8 @@ To do:
 [ ] make nav bar pages functional
 [ ] revise notes and include README file for teacher
 [ ] deploy page on github for submission
+
+
 [x] add a startup popup guiding the user "drag mouse to rotate calendar"
 [ ] add description to each popup (added placeholders)
     -> add images for reference of the season or month e.g., plant harvest

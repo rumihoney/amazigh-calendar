@@ -151,25 +151,27 @@ function createSegment(
 
 // function to create text labels
 function createLabel(text, radius, angle, height, description) {
-  const element = document.createElement("div");
+  const labelElement = document.createElement("div");
 
-  element.textContent = text;
-  element.className = "calendar-label";
+  // setting the text and class
+  labelElement.textContent = text;
+  labelElement.className = "calendar-label"; // assign CSS class
 
   // open description popup when clicked (only if description exists)
   if (description) {
-    element.addEventListener("click", () => {
+    labelElement.addEventListener("click", () => {
       showPopup(text, description);
     });
   }
 
-  const label = new CSS2DObject(element);
+  // connect HTML element to Three.js
+  const label = new CSS2DObject(labelElement);
 
   // position label around the circular calendar
   label.position.set(
-    radius * Math.cos(angle),
-    height,
-    -radius * Math.sin(angle),
+    radius * Math.cos(angle), // x coordinate (horizontal)
+    height, // y coordinate (vertical)
+    -radius * Math.sin(angle), // z coordinate (depth)
   );
 
   return label;
