@@ -60,8 +60,8 @@ directionalLight.position.set(5, 10, 5);
 scene.add(directionalLight);
 
 // create main calendar group (parent)
-const wheel = new THREE.Group();
-scene.add(wheel); // add calendar group to the scene
+const amazighCalendar = new THREE.Group();
+scene.add(amazighCalendar); // add calendar group to the scene
 
 // calendar popup elements
 const popup = document.getElementById("calendar-popup");
@@ -208,7 +208,7 @@ calendar.seasons.forEach((season, seasonIndex) => {
   // create season label
   const seasonLabel = createLabel(
     season.name,
-    4.1,
+    4.1, // between inner and outer radius (3.2 + 5) / 2 = 4.1
     (startAngle + endAngle) / 2,
     0.4,
     season.description,
@@ -217,6 +217,8 @@ calendar.seasons.forEach((season, seasonIndex) => {
   seasonGroup.add(seasonLabel);
 
   // divide season into its months
+  // this is the space between each month segment within the season
+  // 90 degrees / 3 months = 30 degrees per month
   const monthAngle = seasonAngle / season.months.length;
 
   season.months.forEach((month, monthIndex) => {
@@ -250,20 +252,20 @@ calendar.seasons.forEach((season, seasonIndex) => {
     seasonGroup.add(monthLabel);
   });
 
-  wheel.add(seasonGroup); // add season group to calendar
+  amazighCalendar.add(seasonGroup); // add season group to calendar
 });
 
 // create central icon
 const icon = createLabel("☀", 0, 0, 0.65);
 icon.element.style.fontSize = "40px";
 
-wheel.add(icon);
+amazighCalendar.add(icon);
 
 // calendar animation
 const clock = new THREE.Timer();
 
 function animate() {
-  wheel.position.y = Math.sin(clock.getElapsed()) * 0.08; // make calendar float
+  amazighCalendar.position.y = Math.sin(clock.getElapsed()) * 0.08; // make calendar float
 
   mouseControls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene

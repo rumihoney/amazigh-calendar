@@ -188,8 +188,8 @@ A THREE.Group() is a container that allows us to organize multiple 3D objects to
 
 In this case:
 
-- `scene.add(wheel)` → adds the calendar to the scene
-- `wheel.add(seasonGroup)` → adds a season to the calendar
+- `scene.add(amazighCalendar)` → adds the calendar to the scene
+- `amazighCalendar.add(seasonGroup)` → adds a season to the calendar
 - `seasonGroup.add(monthMesh)` → adds a month segment to its season
 
 ## Local Server
