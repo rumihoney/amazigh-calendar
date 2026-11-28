@@ -255,10 +255,15 @@ calendar.seasons.forEach((season, seasonIndex) => {
   amazighCalendar.add(seasonGroup); // add season group to calendar
 });
 
-// create central icon
-const icon = createLabel("☀", 0, 0, 0.65);
-icon.element.style.fontSize = "40px";
-
+// central sun icon
+const icon = createLabel(
+  "☀",
+  0,
+  0,
+  0.65,
+  'ⵜⴰⴼⵓⴽⵜ (Tafukt) is the Amazigh word for "sun" and, refers to the solar goddess in Amazigh mythology.',
+);
+icon.element.style.fontSize = "45px";
 amazighCalendar.add(icon);
 
 // calendar animation
