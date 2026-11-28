@@ -9,6 +9,7 @@ import {
 
 const container = document.getElementById("scene"); // HTML container
 const scene = new THREE.Scene(); // scene
+scene.background = new THREE.Color("#151515"); // background color
 
 // camera
 const camera = new THREE.PerspectiveCamera(
@@ -272,7 +273,8 @@ const calendarTimer = new THREE.Timer();
 function animate() {
   calendarTimer.update(); // update timer every frame
 
-  amazighCalendar.position.y = Math.sin(calendarTimer.getElapsed()) * 0.3;
+  amazighCalendar.position.y =
+    Math.sin(calendarTimer.getElapsed()) * 0.08 + 0.5;
 
   mouseControls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene
