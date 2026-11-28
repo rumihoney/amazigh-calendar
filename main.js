@@ -263,21 +263,24 @@ const icon = createLabel(
   0.65,
   'ⵜⴰⴼⵓⴽⵜ (Tafukt) is the Amazigh word for "sun" and, refers to the solar goddess in Amazigh mythology.',
 );
-icon.element.style.fontSize = "45px";
+icon.element.style.fontSize = "40px";
 amazighCalendar.add(icon);
 
-// calendar animation
-const clock = new THREE.Timer();
+// calendar floating animation
+const calendarTimer = new THREE.Timer();
 
 function animate() {
-  amazighCalendar.position.y = Math.sin(clock.getElapsed()) * 0.08; // make calendar float
+  calendarTimer.update(); // update timer every frame
+
+  amazighCalendar.position.y = Math.sin(calendarTimer.getElapsed()) * 0.3;
 
   mouseControls.update(); // update mouse controls
   renderer.render(scene, camera); // render 3D scene
   labelRenderer.render(scene, camera); // render HTML labels
 }
 
-renderer.setAnimationLoop(animate); // start animation loop
+// start animation loop
+renderer.setAnimationLoop(animate);
 
 // make scene responsive to browser resizing
 window.addEventListener("resize", () => {
