@@ -4,7 +4,7 @@ Priority
 [x] make footer appear (currently obstructed by 3D scene)
 [ ] update color palette
 [x] make nav bar pages functional
-[ ] deploy page on github for submission
+[x] deploy page on github for submission
 [x] nav bar:
     [x] toggle language button 
         -> add class="active" for language in use
