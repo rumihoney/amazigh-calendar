@@ -30,7 +30,7 @@ Three directions:
 - Y = up and down (height)
 - Z = forward and backward (depth)
 
-![XYZ axis and cube illustration](xyz%20_axis.png) [figure source](https://en.ac-illust.com/clip-art/26700400/xyz-axis-and-cube-illustration)
+![XYZ axis and cube illustration](../resources/images/xyz%20_axis.png) [figure source](https://en.ac-illust.com/clip-art/26700400/xyz-axis-and-cube-illustration)
 
 Since CSS mostly works with horizontal and vertical positioning, Three.js will position an object in all three directions rendering 3D.
 
@@ -124,7 +124,7 @@ label.position.set(
 );
 ```
 
-![points on the axis](axis_points.png)[figure source](https://www.slideserve.com/kalani/13-2-angles-the-unit-circle-day-1?utm_source=chatgpt.com)
+![points on the axis](../resources/images/axis_points.png)[figure source](https://www.slideserve.com/kalani/13-2-angles-the-unit-circle-day-1?utm_source=chatgpt.com)
 
 - radius = 2 → closer to the centre
 - radius = 4 → further from the centre
@@ -158,7 +158,7 @@ To convert degrees to radians, multiply the degree value by `Math.PI / 180`:
 
 The average of two boundaries is 45 degrees, which is `Math.PI / 4` in radians.
 
-![midpoint of a circle drawing](midpoint.png)[figure source](https://www.geeksforgeeks.org/dsa/mid-point-circle-drawing-algorithm/)
+![midpoint of a circle drawing](../resources/images/midpoint.png)[figure source](https://www.geeksforgeeks.org/dsa/mid-point-circle-drawing-algorithm/)
 
 ### Materials
 
@@ -184,7 +184,7 @@ const mesh = new THREE.Mesh(geometry, material); // shape + surface
 
 A THREE.Group() is a container that allows us to organize multiple 3D objects together. The purpose of using one is to make ["working with groups of objects syntactically clearer"](https://threejs.org/docs/?q=group#Group) and easier to manage.
 
-![parent and child group illustration](three_group.png)[figure source](https://www.shdev.blog/ko/post/threejs-scene-renderer-camera?utm_source=chatgpt.com)
+![parent and child group illustration](../resources/images/three_group.png)[figure source](https://www.shdev.blog/ko/post/threejs-scene-renderer-camera?utm_source=chatgpt.com)
 
 In this case:
 

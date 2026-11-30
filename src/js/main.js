@@ -1,6 +1,6 @@
 import * as THREE from "three"; // import everything (*) from three library, name collection 'THREE'
 import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // for interaction with scene & mouse
-import { calendar } from "./data/calendarData.js"; // import & access calendarData.js script
+import { calendar } from "../data/calendarData.js"; // import & access calendarData.js script
 
 import {
   CSS2DRenderer, // display HTML elements over the 3D world
