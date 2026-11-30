@@ -158,7 +158,7 @@ To convert degrees to radians, multiply the degree value by `Math.PI / 180`:
 
 The average of two boundaries is 45 degrees, which is `Math.PI / 4` in radians.
 
-![midpoint of a circle drawing](midpoint_circle.png)[figure source](https://www.geeksforgeeks.org/dsa/mid-point-circle-drawing-algorithm/)
+![midpoint of a circle drawing](midpoint.png)[figure source](https://www.geeksforgeeks.org/dsa/mid-point-circle-drawing-algorithm/)
 
 ### Materials
 
