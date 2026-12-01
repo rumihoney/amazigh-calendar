@@ -20,10 +20,8 @@ Priority
         -> arabic influence over centuries
 
     [ ] Seasons section
-        -> agricultural seasons explained in more details than popups
-
-    [ ] Timeline section
         -> Months 
+        -> agricultural seasons explained in more details than popups
         -> Amazigh year explanation (current year -> 2976) source: https://amazighcalendar.sourceforge.io/
 
     [ ] Sources (documentation):
@@ -37,8 +35,7 @@ Aesthetics
 [ ] space background image
 [ ] background music for each season (optional)
 [ ] click sound
-[ ] add startup popups to indicate the season section and months section
 [x] add a startup popup guiding the user "drag mouse to rotate calendar"
 [x] add description to each popup (added placeholders)
-    -> add images for reference of the season or month e.g., plant harvest
+    [ ] add images for reference of the season or month e.g., plant harvest
     [x] bonus content: clicking the sun icon generates a popup about Tafukt
